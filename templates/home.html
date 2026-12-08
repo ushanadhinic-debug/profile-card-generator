@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6 mb-4">
+    <div class="panel">
+      <h2 class="h4 mb-3">Your details</h2>
+      <form id="profile-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Enter name" />
+        </div>
+        <div class="form-group">
+          <label for="bio">Bio</label>
+          <textarea id="bio" class="form-control" rows="3"
+                    placeholder="Short bio"></textarea>
+          <small class="text-muted"><span id="bio-count">0</span> / {{ bio_max }}</small>
+        </div>
+        <div class="form-group">
+          <label for="image_url">Image URL</label>
+          <input type="text" id="image_url" class="form-control"
+                 placeholder="https://example.com/photo.jpg" />
+        </div>
+        <div class="form-group">
+          <label for="theme">Card theme</label>
+          <select id="theme" class="form-control">
+            {% for t in themes %}
+            <option value="{{ t }}">{{ t|capitalize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="error" class="alert alert-danger d-none" role="alert"></div>
+        <button id="generate" type="submit" class="btn btn-primary btn-block">
+          Generate Card
+        </button>
+      </form>
+    </div>
+
+    <div class="panel mt-4 d-none" id="recent-panel">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h5 mb-0">Recent cards</h2>
+        <button id="clear-recent" type="button" class="btn btn-sm btn-outline-secondary">
+          Clear
+        </button>
+      </div>
+      <div id="recent-list" class="list-group list-group-flush"></div>
+    </div>
+  </div>
+
+  <div class="col-md-6 mb-4">
+    <div class="panel">
+      <h2 class="h4 mb-3">Preview</h2>
+      <div id="card-area" class="d-flex justify-content-center">
+        <p class="text-muted mb-0">Your card will appear here.</p>
+      </div>
+      <div class="text-center mt-3 d-none" id="card-actions">
+        <button id="copy-json" type="button" class="btn btn-sm btn-outline-primary">
+          Copy JSON
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
