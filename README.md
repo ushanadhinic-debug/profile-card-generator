@@ -53,10 +53,10 @@ curl -X POST http://127.0.0.1:5000/profile -H "Content-Type: application/json" \
 
 ## Screenshots
 ### Valid submission
-![Valid submission](VALID_SCREENSHOT_NAME.jpg)
+![Valid submission](Screenshot_2026_1208_144816.jpg)
 
 ### Invalid submission
-![Invalid submission](INVALID_SCREENSHOT_NAME.jpg)
+![Invalid submission](Screenshot_2026_1208_144855.jpg)
 
 ## Project structure
 ```
